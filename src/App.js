@@ -1,25 +1,107 @@
-import logo from './logo.svg';
+import React, { Component } from 'react';
+
+import Header from './components/Header/Header';
+import SearchBar from './components/SearchBar/SearchBar';
+import MovieList from './components/MovieList/MovieList';
+import Ratings from './components/Ratings/Ratings';
+
 import './App.css';
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+class App extends Component {
+
+  constructor(props) {
+    super(props);
+
+    this.state = {
+      searchText: '',
+      movies: [],
+      ratings: null
+    };
+  }
+
+  handleInputChange = (event) => {
+    this.setState({
+      searchText: event.target.value
+    });
+  };
+
+  searchMovies = async () => {
+
+    if (!this.state.searchText.trim()) {
+      alert('Escribe una película');
+      return;
+    }
+
+    this.setState({
+      ratings: null
+    });
+
+    try {
+
+      const apiKey = process.env.REACT_APP_API_KEY;
+
+      const response = await fetch(
+        `https://www.omdbapi.com/?apikey=${apiKey}&s=${this.state.searchText}`
+      );
+
+      const data = await response.json();
+
+      this.setState({
+        movies: data.Search || []
+      });
+
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  getMovieRatings = async (movieId) => {
+
+    try {
+
+      const apiKey = process.env.REACT_APP_API_KEY;
+
+      const response = await fetch(
+        `https://www.omdbapi.com/?apikey=${apiKey}&i=${movieId}`
+      );
+
+      const data = await response.json();
+
+      this.setState({
+        ratings: data
+      });
+
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  render() {
+    console.log("API:", process.env.REACT_APP_API_KEY);
+
+    return (
+      <div className="app">
+
+        <Header />
+
+        <SearchBar
+          searchText={this.state.searchText}
+          onInputChange={this.handleInputChange}
+          onSearch={this.searchMovies}
+        />
+
+        <MovieList
+          movies={this.state.movies}
+          onSelectMovie={this.getMovieRatings}
+        />
+
+        <Ratings
+          ratings={this.state.ratings}
+        />
+
+      </div>
+    );
+  }
 }
 
 export default App;

@@ -1,0 +1,60 @@
+.ratings{
+  margin-top:40px;
+  background:#1f1f1f;
+  border-radius:16px;
+  padding:25px;
+  display:flex;
+  gap:25px;
+  align-items:flex-start;
+  box-shadow:0 6px 20px rgba(0,0,0,0.5);
+}
+
+.ratings-poster{
+  width:220px;
+  border-radius:12px;
+}
+
+.ratings-info{
+  flex:1;
+}
+
+.ratings-info h2{
+  margin-top:0;
+  color:#e50914;
+  font-size:2rem;
+}
+
+.ratings-info p{
+  color:#dcdcdc;
+  margin:8px 0;
+  font-size:1rem;
+}
+
+.rating-boxes{
+  display:flex;
+  gap:15px;
+  flex-wrap:wrap;
+  margin-top:20px;
+}
+
+.rating-box{
+  background:#292929;
+  padding:15px;
+  border-radius:12px;
+  min-width:180px;
+  text-align:center;
+}
+
+.rating-box h3{
+  margin:0;
+  color:#e50914;
+  font-size:1rem;
+}
+
+.rating-box span{
+  display:block;
+  margin-top:10px;
+  font-size:1.3rem;
+  font-weight:bold;
+  color:white;
+}
