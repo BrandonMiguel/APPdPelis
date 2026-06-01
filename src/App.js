@@ -55,26 +55,32 @@ class App extends Component {
     }
   };
 
-  getMovieRatings = async (movieId) => {
+ getMovieRatings = async (movieId) => {
 
-    try {
+  console.log("ID recibido:", movieId);
 
-      const apiKey = process.env.REACT_APP_API_KEY;
+  try {
 
-      const response = await fetch(
-        `https://www.omdbapi.com/?apikey=${apiKey}&i=${movieId}`
-      );
+    const apiKey = process.env.REACT_APP_API_KEY;
 
-      const data = await response.json();
+    const response = await fetch(
+      `https://www.omdbapi.com/?apikey=${apiKey}&i=${movieId}`
+    );
 
-      this.setState({
-        ratings: data
-      });
+    const data = await response.json();
 
-    } catch (error) {
-      console.error(error);
-    }
-  };
+    console.log("Título:", data.Title);
+    console.log("IMDb ID:", data.imdbID);
+    console.log("Plot:", data.Plot);
+
+    this.setState({
+      ratings: data
+    });
+
+  } catch (error) {
+    console.error(error);
+  }
+};
 
   render() {
     console.log("API:", process.env.REACT_APP_API_KEY);

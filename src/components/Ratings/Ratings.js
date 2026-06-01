@@ -56,6 +56,10 @@ function Ratings({ ratings }) {
           <strong>Sinopsis:</strong> {ratings.Plot}
         </p>
 
+        <p>
+  <strong>IMDb ID:</strong> {ratings.imdbID}
+</p>
+
         <div className="rating-boxes">
 
           <div className="rating-box">
